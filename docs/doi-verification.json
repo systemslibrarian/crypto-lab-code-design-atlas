@@ -1,0 +1,141 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: each DOI resolves in OpenAlex with the cited title, authors, year and pages. McEliece 1978 has no DOI; its link is JPL’s own page for DSN Progress Report 42-44 (15 April 1978, pp. 114–116), checked the same day. The Master Catalog was not consulted for IDs (catalogId null). No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1002/j.1538-7305.1950.tb00463.x",
+      "title": "Error Detecting and Error Correcting Codes",
+      "authors": [
+        "Richard W. Hamming"
+      ],
+      "year": 1950,
+      "venue": "Bell System Technical Journal",
+      "volumeIssue": "29(2)",
+      "pages": "147–160",
+      "openalex": "https://openalex.org/W1980073965",
+      "result": "match"
+    },
+    {
+      "doi": "10.1137/0108018",
+      "title": "Polynomial Codes Over Certain Finite Fields",
+      "authors": [
+        "I.S. Reed",
+        "Gustave Solomon"
+      ],
+      "year": 1960,
+      "venue": "Journal of the Society for Industrial and Applied Mathematics",
+      "volumeIssue": "8(2)",
+      "pages": "300–304",
+      "openalex": "https://openalex.org/W2148575324",
+      "result": "match"
+    },
+    {
+      "doi": "10.1109/TIT.1964.1053661",
+      "title": "Maximum distance q-nary codes",
+      "authors": [
+        "Richard C. Singleton"
+      ],
+      "year": 1964,
+      "venue": "IEEE Transactions on Information Theory",
+      "volumeIssue": "10(2)",
+      "pages": "116–118",
+      "openalex": "https://openalex.org/W2050687505",
+      "result": "match"
+    },
+    {
+      "doi": "10.1145/359168.359176",
+      "title": "How to share a secret",
+      "authors": [
+        "Adi Shamir"
+      ],
+      "year": 1979,
+      "venue": "Communications of the ACM",
+      "volumeIssue": "22(11)",
+      "pages": "612–613",
+      "openalex": "https://openalex.org/W2141420453",
+      "result": "match"
+    },
+    {
+      "doi": "10.1145/358746.358762",
+      "title": "On sharing secrets and Reed-Solomon codes",
+      "authors": [
+        "Robert J. McEliece",
+        "Dilip V. Sarwate"
+      ],
+      "year": 1981,
+      "venue": "Communications of the ACM",
+      "volumeIssue": "24(9)",
+      "pages": "583–584",
+      "openalex": "https://openalex.org/W1990304797",
+      "result": "match"
+    },
+    {
+      "doi": "10.1007/3-540-45465-9_21",
+      "title": "Cryptographic Hardness Based on the Decoding of Reed-Solomon Codes",
+      "authors": [
+        "Aggelos Kiayias",
+        "Moti M. Yung"
+      ],
+      "year": 2002,
+      "venue": "Lecture Notes in Computer Science (ICALP 2002, LNCS 2380)",
+      "volumeIssue": "",
+      "pages": "232–243",
+      "openalex": "https://openalex.org/W1482300910",
+      "result": "match"
+    },
+    {
+      "doi": "10.1109/TIT.1978.1055873",
+      "title": "On the inherent intractability of certain coding problems (Corresp.)",
+      "authors": [
+        "Elwyn R. Berlekamp",
+        "Robert J. McEliece",
+        "Henk van Tilborg"
+      ],
+      "year": 1978,
+      "venue": "IEEE Transactions on Information Theory",
+      "volumeIssue": "24(3)",
+      "pages": "384–386",
+      "openalex": "https://openalex.org/W2035929826",
+      "result": "match"
+    },
+    {
+      "doi": "10.1109/18.641542",
+      "title": "The intractability of computing the minimum distance of a code",
+      "authors": [
+        "Alexander Vardy"
+      ],
+      "year": 1997,
+      "venue": "IEEE Transactions on Information Theory",
+      "volumeIssue": "43(6)",
+      "pages": "1757–1766",
+      "openalex": "https://openalex.org/W2111319461",
+      "result": "match"
+    },
+    {
+      "doi": "10.1007/978-3-662-04722-4",
+      "title": "The Design of Rijndael",
+      "authors": [
+        "Joan Daemen",
+        "Vincent Rijmen"
+      ],
+      "year": 2002,
+      "venue": "Information Security and Cryptography (Springer)",
+      "volumeIssue": "",
+      "pages": "",
+      "openalex": "https://openalex.org/W1572300106",
+      "result": "match"
+    }
+  ],
+  "officialSources": [
+    {
+      "url": "https://ipnpr.jpl.nasa.gov/progress_report/42-44/44N.html",
+      "title": "A Public-Key Cryptosystem Based on Algebraic Coding Theory",
+      "authors": [
+        "Robert J. McEliece"
+      ],
+      "published": "1978-04-15",
+      "pages": "114–116",
+      "result": "match"
+    }
+  ]
+}

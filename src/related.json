@@ -1,0 +1,7 @@
+[
+  {"id": "shamir-gate", "title": "Shamir Gate"},
+  {"id": "mceliece-gate", "title": "McEliece Gate"},
+  {"id": "rank-metric", "title": "Rank Metric"},
+  {"id": "syndrome-hints", "title": "Syndrome Hints"},
+  {"id": "pseudorandom-code", "title": "Pseudorandom Code"}
+]

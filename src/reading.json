@@ -1,0 +1,85 @@
+[
+  {
+    "label": "Error-correcting codes",
+    "citation": "Richard W. Hamming, “Error Detecting and Error Correcting Codes,” Bell System Technical Journal 29(2), 1950, pp. 147–160.",
+    "doi": "10.1002/j.1538-7305.1950.tb00463.x",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Why codes: The paper that began error-correcting codes: redundant parity bits that let a machine find and repair a wrong bit instead of stopping. Hamming [7,4,3]: The single-error-correcting code with seven bits for four: each parity check covers a different set of positions, so the pattern of failed checks names the flipped bit. Minimum distance: Introduces the distance between words that now bears his name, and the rule that a code with distance 2e + 1 corrects e errors."
+  },
+  {
+    "label": "Reed–Solomon codes",
+    "citation": "Irving S. Reed and Gustave Solomon, “Polynomial Codes Over Certain Finite Fields,” Journal of the Society for Industrial and Applied Mathematics 8(2), 1960, pp. 300–304.",
+    "doi": "10.1137/0108018",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Reed–Solomon: Messages become polynomials over a finite field and are sent as their values at many points; any k values determine the polynomial, which is where the code’s distance comes from."
+  },
+  {
+    "label": "The Singleton bound",
+    "citation": "Richard C. Singleton, “Maximum Distance q-nary Codes,” IEEE Transactions on Information Theory 10(2), 1964, pp. 116–118.",
+    "doi": "10.1109/TIT.1964.1053661",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Minimum distance: Proves that a code of length n with q^k codewords has distance at most n − k + 1, and studies the codes that reach it — the codes now called MDS."
+  },
+  {
+    "label": "Secret sharing",
+    "citation": "Adi Shamir, “How to Share a Secret,” Communications of the ACM 22(11), 1979, pp. 612–613.",
+    "doi": "10.1145/359168.359176",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Shamir as a code: The threshold scheme: the secret is the constant term of a random polynomial of degree t − 1, and each share is one of its values. Challenge: The sharing each game deals: a fresh random polynomial of degree 2 over the field of integers modulo 2^31 − 1."
+  },
+  {
+    "label": "Shamir as a code",
+    "citation": "Robert J. McEliece and Dilip V. Sarwate, “On Sharing Secrets and Reed–Solomon Codes,” Communications of the ACM 24(9), 1981, pp. 583–584.",
+    "doi": "10.1145/358746.358762",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Shamir as a code: Observes that Shamir’s shares form a Reed–Solomon codeword, so combining shares is decoding, and a combiner with a decoder corrects up to half the redundancy in bad shares. Challenge: The combiner the game attacks: Reed–Solomon decoding of all the shares, which corrects at most half the redundancy and returns the closest codeword when there is more."
+  },
+  {
+    "label": "Beyond the radius",
+    "citation": "Aggelos Kiayias and Moti Yung, “Cryptographic Hardness Based on the Decoding of Reed–Solomon Codes,” ICALP 2002, LNCS 2380, pp. 232–243.",
+    "doi": "10.1007/3-540-45465-9_21",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Reed–Solomon: Beyond half the distance, recovering the polynomial from too many wrong values is believed hard, and they build cryptography on that assumption — the region where this exhibit’s decoder refuses or miscorrects."
+  },
+  {
+    "label": "Decoding is hard",
+    "citation": "Elwyn R. Berlekamp, Robert J. McEliece and Henk C. A. van Tilborg, “On the Inherent Intractability of Certain Coding Problems,” IEEE Transactions on Information Theory 24(3), 1978, pp. 384–386.",
+    "doi": "10.1109/TIT.1978.1055873",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Minimum distance: Shows that decoding a general linear code is NP-complete — the hard problem that code-based cryptography rests on. Codes in cryptography: Why McEliece’s attacker is stuck: without the hidden structure, decoding a general linear code is NP-complete."
+  },
+  {
+    "label": "Distance is hard",
+    "citation": "Alexander Vardy, “The Intractability of Computing the Minimum Distance of a Code,” IEEE Transactions on Information Theory 43(6), 1997, pp. 1757–1766.",
+    "doi": "10.1109/18.641542",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Minimum distance: Proves that computing the minimum distance of a general linear code is NP-hard, so beyond small codes the distance has to be proved, not counted as this exhibit does."
+  },
+  {
+    "label": "Code-based encryption",
+    "citation": "Robert J. McEliece, “A Public-Key Cryptosystem Based on Algebraic Coding Theory,” DSN Progress Report 42-44, Jet Propulsion Laboratory, 15 April 1978, pp. 114–116.",
+    "doi": null,
+    "officialSource": "https://ipnpr.jpl.nasa.gov/progress_report/42-44/44N.html",
+    "linkLabel": "JPL IPN Progress Report 42-44",
+    "noDoiReason": "Published as a JPL Deep Space Network progress report, which has no DOI; the link is JPL’s own page for it.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Codes in cryptography: The first code-based public-key system: publish a scrambled, permuted generator of a binary Goppa code, and encrypt by adding deliberate errors that only the owner can correct."
+  },
+  {
+    "label": "MDS diffusion",
+    "citation": "Joan Daemen and Vincent Rijmen, The Design of Rijndael: AES — The Advanced Encryption Standard, Springer, 2002.",
+    "doi": "10.1007/978-3-662-04722-4",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Codes in cryptography: The wide trail strategy: MixColumns has branch number 5, the most a 4 × 4 matrix can have, because the code it generates with the identity is MDS."
+  }
+]
