@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2026-12-31T18:38:45.797Z",
+  "recordedAt": "2026-12-31T22:04:13.472Z",
   "baselinePassed": 7,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-ChBs4BjG.js index-d8DDJR--.js runtime-MjAG3bQy.js student-challenge-DFHZSDGR.js",
-    "sha256": "959c42ba76bdd127dcff58ec220a691def7161b154a651b1df5cb34779433ee8"
+    "file": "challenge-kit-ChBs4BjG.js index-CzONgw2t.js runtime-MjAG3bQy.js student-challenge-BA-NJj9Q.js",
+    "sha256": "6a8306936b7489038cff2668e251cf71077dac71145f3c8ff7454a88513213bc"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -24,7 +24,7 @@
       "name": "inverted scorer",
       "owner": "The cheating-shareholders Challenge the worked program wins exactly as predicted: one-share 0, two-shares 0, three-shares 1, wider-code 0",
       "failureMessages": [
-        "AssertionError: one-share 1: expected true to be false // Object.is equality\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:14:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: one-share 1: expected true to be false // Object.is equality\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:14:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The cheating-shareholders Challenge the control — add D to each of your shares — never wins: inside the radius it is corrected, beyond it decoding fails"
@@ -32,8 +32,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-DjsBdKbs.js runtime-MjAG3bQy.js student-challenge-SBt54BVN.js",
-        "sha256": "9665d5d3d100832ffdec9a2c8a556b4db51da84d163ca3b1aee74cfdf67b6b64"
+        "file": "challenge-kit-ChBs4BjG.js index-BodAG6aC.js runtime-MjAG3bQy.js student-challenge-DgYGHeH-.js",
+        "sha256": "18a11f6112bc4f18cfc53ab4570ea7450efa7e0b875bb1ac6f20182b11eff2e3"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -45,7 +45,7 @@
       "name": "target ignores the shift",
       "owner": "The cheating-shareholders Challenge the worked program wins exactly as predicted: one-share 0, two-shares 0, three-shares 1, wider-code 0",
       "failureMessages": [
-        "AssertionError: one-share 1: expected true to be false // Object.is equality\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:14:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: one-share 1: expected true to be false // Object.is equality\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:14:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The cheating-shareholders Challenge the control — add D to each of your shares — never wins: inside the radius it is corrected, beyond it decoding fails"
@@ -53,8 +53,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-CMjY80wm.js runtime-MjAG3bQy.js student-challenge-DTLyBUxr.js",
-        "sha256": "efe7f4ab008072e3bf7a2304616739f76d47dad238dfa296f730042967efa67c"
+        "file": "challenge-kit-ChBs4BjG.js index-BW_ct4nH.js runtime-MjAG3bQy.js student-challenge-Byj4B_ib.js",
+        "sha256": "732d0653caa76b1255119908e225f907b71800c1747d9ce1d31cbf84e9deb24f"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -66,7 +66,7 @@
       "name": "the combiner never sees your shares",
       "owner": "The cheating-shareholders Challenge the worked program wins exactly as predicted: one-share 0, two-shares 0, three-shares 1, wider-code 0",
       "failureMessages": [
-        "AssertionError: three-shares 1: expected false to be true // Object.is equality\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:14:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: three-shares 1: expected false to be true // Object.is equality\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:14:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The cheating-shareholders Challenge the control — add D to each of your shares — never wins: inside the radius it is corrected, beyond it decoding fails"
@@ -74,8 +74,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-DOwpmAS7.js runtime-MjAG3bQy.js student-challenge-DgOg1feZ.js",
-        "sha256": "3a6d0daec6a8d2ad0764876cd7e051cc827351c783fa1395eb8376ba995ab73a"
+        "file": "challenge-kit-ChBs4BjG.js index-B8ycGq5S.js runtime-MjAG3bQy.js student-challenge-DnTcMwkV.js",
+        "sha256": "a684e4cecba0c031c0e33c4c73c70c6c9c3744caed4c3e3ff5edad5d742088ac"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -87,7 +87,7 @@
       "name": "the wider code is not wider",
       "owner": "The cheating-shareholders Challenge the worked program wins exactly as predicted: one-share 0, two-shares 0, three-shares 1, wider-code 0",
       "failureMessages": [
-        "AssertionError: wider-code 1: expected true to be false // Object.is equality\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:14:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: wider-code 1: expected true to be false // Object.is equality\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:14:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: the page’s combiner gives every recorded outcome",
@@ -96,8 +96,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-DWXWWor_.js runtime-MjAG3bQy.js student-challenge-DAKGA9-P.js",
-        "sha256": "34314953723e02acf31471df09280eb67ab81bd13b1162daed8189ed0c6de7f0"
+        "file": "challenge-kit-ChBs4BjG.js index-DizpJ-Hq.js runtime-MjAG3bQy.js student-challenge-DqkOwUSA.js",
+        "sha256": "aec55de980f96baf233236be48d696b3ac8a07670c3bae0f3b5d7a1d34ec93ce"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -109,14 +109,14 @@
       "name": "a second look allowed",
       "owner": "The cheating-shareholders Challenge fails closed: an argument, a second look, an answer first, wrong positions or values, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ p: 2147483647, n: 7, t: 3, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:45:39\n  "
+        "Error: promise resolved \"{ p: 2147483647, n: 7, t: 3, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:45:39\n  "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-BLmRfrdb.js runtime-MjAG3bQy.js student-challenge-CLGc95gB.js",
-        "sha256": "d86601a2ae34759d6d04026401649c384d6bd9e10cf6c1d132ef98bf8d8c1a05"
+        "file": "challenge-kit-ChBs4BjG.js index-BMiDYNfs.js runtime-MjAG3bQy.js student-challenge-BOrheWpY.js",
+        "sha256": "f7591216171a0bdb2dd9c433cc2ee7dfbd610ec985414aad3eafd8d829c225fe"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -128,14 +128,14 @@
       "name": "arguments accepted",
       "owner": "The cheating-shareholders Challenge fails closed: an argument, a second look, an answer first, wrong positions or values, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ p: 2147483647, n: 7, t: 3, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:41:40\n  "
+        "Error: promise resolved \"{ p: 2147483647, n: 7, t: 3, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:41:40\n  "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-BLDPG5Mt.js runtime-MjAG3bQy.js student-challenge-DgmrMxwH.js",
-        "sha256": "4b5bdd234c79ba128af5b0745e8af8faa64151dee0b8017b42ef3af0caf0272b"
+        "file": "challenge-kit-ChBs4BjG.js index-DKxVxTv3.js runtime-MjAG3bQy.js student-challenge-Cg6LbLe8.js",
+        "sha256": "40be9220d66430baa3ec47818c0cd34213ede51cfe0b92c488fa99f2af9edfa7"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -147,14 +147,14 @@
       "name": "forgotten sticky failure",
       "owner": "The cheating-shareholders Challenge fails closed: an argument, a second look, an answer first, wrong positions or values, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ p: 2147483647, n: 7, t: 3, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:42:39\n  "
+        "Error: promise resolved \"{ p: 2147483647, n: 7, t: 3, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:42:39\n  "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-CJaoqtTI.js runtime-MjAG3bQy.js student-challenge-_ujvKYRj.js",
-        "sha256": "7ccb71a9e09301b1d467a2f5598c6a6278389188dd7a5203b1fad567b569a869"
+        "file": "challenge-kit-ChBs4BjG.js index-BA0Pn1Ku.js runtime-MjAG3bQy.js student-challenge-B7ScMMib.js",
+        "sha256": "f0102de7ea0e014ae7b4b44221ae02ab72c2572ea95a8c2cc37d7d533e04434c"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -166,14 +166,14 @@
       "name": "any value accepted",
       "owner": "The cheating-shareholders Challenge fails closed: an argument, a second look, an answer first, wrong positions or values, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:52:64\n    at process.pr"
+        "Error: {\"shares\":{\"1\":0,\"2\":0,\"3\":2147483647}}: expected [Function] to throw error including 'Return {\"shares\": {\"1\": <an integer f…' but got 'symbol 3 is 2147483647, outside F_p =…'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-bFRI3xBu.js runtime-MjAG3bQy.js student-challenge-GdJp61Qj.js",
-        "sha256": "cb41e02e3e1e4be09cb482b09bafc2c030fa62d4e80f5ed12578127dceb92edb"
+        "file": "challenge-kit-ChBs4BjG.js index-C7r119Mk.js runtime-MjAG3bQy.js student-challenge-CPz2eVDq.js",
+        "sha256": "e3235c2b45f71da39295a0bfb35d636530d6ade48c504197b57d8d0beb62c5da"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -191,8 +191,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-D3Uo7oRA.js runtime-MjAG3bQy.js student-challenge-DRbGmuOs.js",
-        "sha256": "99151a0237047fa7033e1ce5a78f2ba70c20e1c3011de535ece98cbb707daab6"
+        "file": "challenge-kit-ChBs4BjG.js index--VsxWFrh.js runtime-MjAG3bQy.js student-challenge-C6IcXjI3.js",
+        "sha256": "de55f66fd735b38473f5e36e424a62a012bd665b4c44fbe8e4081245cd771f89"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -204,14 +204,14 @@
       "name": "answer before a look accepted",
       "owner": "The cheating-shareholders Challenge fails closed: an argument, a second look, an answer first, wrong positions or values, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:47:94\n    at process.pr"
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-code-design-atlas/node_modules/chai/index.js:1696:22)\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:47:94\n    at process.pr"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-CK2rrd5M.js runtime-MjAG3bQy.js student-challenge-Dev-oJpD.js",
-        "sha256": "e86b4a12e50640b9b3bba4c0378eac72719343cf0fb01b5f04fe7546d092d35b"
+        "file": "challenge-kit-ChBs4BjG.js index-ClCmh__z.js runtime-MjAG3bQy.js student-challenge-N6i5uIPi.js",
+        "sha256": "008734675e802b332eb97f731ab57ce7aa29ec6cf1099789e8e00c7a486d51eb"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -223,7 +223,7 @@
       "name": "honest shares at the wrong points",
       "owner": "The cheating-shareholders Challenge the view: your shares, the shift, p, n and t",
       "failureMessages": [
-        "AssertionError: expected { p: 2147483647, n: 9, t: 3, …(2) } to deeply equal { p: 2147483647, n: 9, t: 3, …(2) }\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:35:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { p: 2147483647, n: 9, t: 3, …(2) } to deeply equal { p: 2147483647, n: 9, t: 3, …(2) }\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:35:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The cheating-shareholders Challenge the worked program wins exactly as predicted: one-share 0, two-shares 0, three-shares 1, wider-code 0"
@@ -231,8 +231,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-BqRLgjH5.js runtime-MjAG3bQy.js student-challenge-CoQ1IUsr.js",
-        "sha256": "10534f4aa4e6b707501a758de80cfbba0567d5582edd649794eb0c25a1d7c866"
+        "file": "challenge-kit-ChBs4BjG.js index-Bq1ddcrk.js runtime-MjAG3bQy.js student-challenge-B42CVCJa.js",
+        "sha256": "041666cdfebbdb4cd9a0a9ece5305e91dcb4ab3ff3027985c832efbd221314a7"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -244,14 +244,14 @@
       "name": "secrets not from crypto randomness",
       "owner": "The cheating-shareholders Challenge draws exactly 16 random bytes per game and refuses a bad random source",
       "failureMessages": [
-        "AssertionError: expected 17 to be 16 // Object.is equality\n    at Object.randomBytes (/tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:62:83)\n    at createShiftGame (/tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.ts:63:26)\n    at /tmp/code-design-atlas-challenge-mutations-6ynHf8/src/challenge/shift-game.test.ts:62:11\n    at file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:286"
+        "AssertionError: expected 17 to be 16 // Object.is equality\n    at Object.randomBytes (/tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:62:83)\n    at createShiftGame (/tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.ts:63:26)\n    at /tmp/code-design-atlas-challenge-mutations-BXoarC/src/challenge/shift-game.test.ts:62:11\n    at file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-code-design-atlas/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:286"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-ChBs4BjG.js index-xdFR4skQ.js runtime-MjAG3bQy.js student-challenge-B9USi3qy.js",
-        "sha256": "93b677a793cb628ef90813ac7422a74197160a13eb320fedb6209b2f53f5c0f9"
+        "file": "challenge-kit-ChBs4BjG.js index-DZBitSwg.js runtime-MjAG3bQy.js student-challenge-CWfV3DDP.js",
+        "sha256": "c8bc06b6ac28c325d697dd99e85ec948d7dd31ce5a7afb3b37d87152d36908e1"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -262,8 +262,8 @@
   ],
   "restoredPassed": 7,
   "restoredBundle": {
-    "file": "challenge-kit-ChBs4BjG.js index-d8DDJR--.js runtime-MjAG3bQy.js student-challenge-DFHZSDGR.js",
-    "sha256": "959c42ba76bdd127dcff58ec220a691def7161b154a651b1df5cb34779433ee8"
+    "file": "challenge-kit-ChBs4BjG.js index-CzONgw2t.js runtime-MjAG3bQy.js student-challenge-BA-NJj9Q.js",
+    "sha256": "6a8306936b7489038cff2668e251cf71077dac71145f3c8ff7454a88513213bc"
   },
   "restored": true,
   "allKilled": true

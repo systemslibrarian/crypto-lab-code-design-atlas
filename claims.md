@@ -29,4 +29,4 @@ No check inside the decoder can catch this: f₂ is a valid codeword. The defenc
 
 ## Mutations
 
-`scripts/mutate.mjs`: 17 of 17 killed (`mutations/observed.json`). `mutations/check-student-challenge.mjs`: 12 of 12 killed (`docs/evidence/student-challenge-mutations.json`).
+`scripts/mutate.mjs`: 24 of 24 killed (`mutations/observed.json`). `mutations/check-student-challenge.mjs`: 12 of 12 killed (`docs/evidence/student-challenge-mutations.json`).

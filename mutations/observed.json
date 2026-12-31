@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-31T18:54:31.464Z",
-  "baselineBundle": "bbd740b4b693d1038147ce911ae28522",
+  "ranAt": "2026-12-31T22:02:03.316Z",
+  "baselineBundle": "78527d53cbb70a694db4a706bd13ec70",
   "restoredBundleMatches": true,
-  "killed": 17,
-  "total": 17,
+  "killed": 24,
+  "total": 24,
   "records": [
     {
       "id": "M01",
@@ -91,7 +91,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:107:3 › displayed claims › Reed–Solomon: decoded, miscorrected and refused, each checked by brute force over every polynomial of degree < k (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:113:3 › displayed claims › Reed–Solomon: decoded, miscorrected and refused, each checked by brute force over every polynomial of degree < k (5.6s)"
     },
     {
       "id": "M09",
@@ -102,7 +102,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:186:3 › displayed claims › the negative claim: inside the radius two bad shares are found; three coordinated shares decode, every check green, to the wrong secret (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:259:3 › displayed claims › the negative claim: inside the radius two bad shares are found; three coordinated shares decode, every check green, to the wrong secret (5.5s)"
     },
     {
       "id": "M10",
@@ -113,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:186:3 › displayed claims › the negative claim: inside the radius two bad shares are found; three coordinated shares decode, every check green, to the wrong secret (652ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:259:3 › displayed claims › the negative claim: inside the radius two bad shares are found; three coordinated shares decode, every check green, to the wrong secret (589ms)"
     },
     {
       "id": "M11",
@@ -124,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:83:3 › displayed claims › minimum distance: every listed code enumerated here; the brief’s distributions and the Singleton verdicts agree (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:83:3 › displayed claims › minimum distance: every listed code enumerated here; the brief’s distributions and the Singleton verdicts agree (5.5s)"
     },
     {
       "id": "M12",
@@ -146,7 +146,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:156:3 › displayed claims › codes in cryptography: G′ = S·G·P from the brief’s G, the toy decrypts; MixColumns has 69 invertible minors, the all-ones matrix branch number 2 (625ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:162:3 › displayed claims › codes in cryptography: G′ = S·G·P from the brief’s G, the toy decrypts; MixColumns has 69 invertible minors, the all-ones matrix branch number 2 (573ms)"
     },
     {
       "id": "M14",
@@ -179,7 +179,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:186:3 › displayed claims › the negative claim: inside the radius two bad shares are found; three coordinated shares decode, every check green, to the wrong secret (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:259:3 › displayed claims › the negative claim: inside the radius two bad shares are found; three coordinated shares decode, every check green, to the wrong secret (5.7s)"
     },
     {
       "id": "M17",
@@ -190,7 +190,84 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (6.3s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (4.2s)"
+    },
+    {
+      "id": "M18",
+      "what": "review C1: a received word one symbol short is decoded as a shorter code",
+      "file": "src/code/rs.ts",
+      "owner": "npx vitest run -t \"refuses a word one symbol short \\\\(n − 1\\\\)\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/code/code.test.ts > review C1 (2026-12-31): the received word must fit the code — each refusal is a named test > refuses a word one symbol short (n − 1) instead of decoding it as a shorter code with a smaller radius"
+    },
+    {
+      "id": "M19",
+      "what": "review C1: rsCode accepts a non-integer k",
+      "file": "src/code/rs.ts",
+      "owner": "npx vitest run -t \"refuses a non-integer k\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/code/code.test.ts > review C1 (2026-12-31): the received word must fit the code — each refusal is a named test > refuses a non-integer k: 2.5, NaN and Infinity are not dimensions"
+    },
+    {
+      "id": "M20",
+      "what": "review C1: a received symbol ≥ p is reduced silently instead of refused",
+      "file": "src/code/rs.ts",
+      "owner": "npx vitest run -t \"refuses entries that are not field elements\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/code/code.test.ts > review C1 (2026-12-31): the received word must fit the code — each refusal is a named test > refuses entries that are not field elements: a JavaScript number, undefined, p itself, −1"
+    },
+    {
+      "id": "M21",
+      "what": "review C2: the guarantee boundary 2e ≤ n − t is off by one",
+      "file": "src/ui/shamirPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"Shamir \\\\(review C2\\\\)\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:229:3 › displayed claims › Shamir (review C2): the guarantee 2e ≤ n − t is computed per case; flagged shares are “inconsistent”, simulator truth kept apart (5.5s)"
+    },
+    {
+      "id": "M22",
+      "what": "review C3: the correction budget is n − k for every code, not d − 1",
+      "file": "src/ui/distancePanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"minimum distance: every listed code enumerated here\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:83:3 › displayed claims › minimum distance: every listed code enumerated here; the brief’s distributions and the Singleton verdicts agree (532ms)"
+    },
+    {
+      "id": "M23",
+      "what": "review C3: the legend gives Hamming the Singleton bound as its distance",
+      "file": "src/ui/linksPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"curriculum legend \\\\(review C3\\\\)\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:192:3 › displayed claims › curriculum legend (review C3): rate, distance and correction re-derived; guided links to the labs where each code reappears (556ms)"
+    },
+    {
+      "id": "M24",
+      "what": "review C3: the legend tests the wrong matrix's minors for MixColumns' distance",
+      "file": "src/ui/linksPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"curriculum legend \\\\(review C3\\\\)\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:192:3 › displayed claims › curriculum legend (review C3): rate, distance and correction re-derived; guided links to the labs where each code reappears (538ms)"
     }
   ]
 }
