@@ -11,13 +11,18 @@ export function renderDistancePanel(root: HTMLElement): void {
     const e = enumerate(c);
     const rows = [...e.distribution];
     const max = Math.max(...rows.map(([, m]) => m));
+    // The legend: rate k/n, and what distance d buys — e errors and s erasures together whenever 2e + s ≤ d − 1.
+    // For an MDS code d − 1 = n − k, which is the Reed–Solomon exhibit's budget; below the bound it is smaller.
+    const budget = e.minDistance - 1;
+    const maxErrors = Math.floor(budget / 2);
     out.replaceChildren(
       h('dl', { class: 'msg-fields', id: 'md-fields' },
         h('dt', {}, 'Length n, dimension k'), h('dd', { 'data-field': 'nk' }, `n = ${n}, k = ${k}, over F${toSub(c.q)}`),
         h('dt', {}, 'Codewords enumerated'), h('dd', { 'data-field': 'count' }, `${e.codewords} = ${c.q}^${k}`),
         h('dt', {}, 'Minimum distance d'), h('dd', { 'data-field': 'd' }, `${e.minDistance} — the smallest weight of a nonzero codeword`),
         h('dt', {}, 'Singleton bound n − k + 1'), h('dd', { 'data-field': 'singleton' }, String(e.singleton)),
-        h('dt', {}, 'Corrects / detects'), h('dd', { 'data-field': 'power' }, `${Math.floor((e.minDistance - 1) / 2)} errors, or ${e.minDistance - 1} erasures`),
+        h('dt', {}, 'Rate k/n'), h('dd', { 'data-field': 'rate' }, `${k}/${n} — ${k} message symbol${k === 1 ? '' : 's'} in every ${n} sent`),
+        h('dt', {}, 'Corrects'), h('dd', { 'data-field': 'power' }, `${maxErrors} error${maxErrors === 1 ? '' : 's'}, or ${budget} erasure${budget === 1 ? '' : 's'}, or any mix with 2e + s ≤ d − 1 = ${budget}${e.mds ? ` (= n − k, since the code is MDS)` : ` (n − k = ${n - k} would promise more than this code delivers)`}`),
       ),
       h('div', { class: 'table-wrap', role: 'region', 'aria-label': 'Weight distribution', tabindex: '0' },
         h('table', { class: 'compare-table', id: 'md-weights' },
@@ -32,7 +37,7 @@ export function renderDistancePanel(root: HTMLElement): void {
         : verdict('fail', `BELOW THE BOUND — d = ${e.minDistance}, while n − k + 1 = ${e.singleton}. ${n - k} redundant symbols buy distance ${e.minDistance}, not ${e.singleton}.`),
       k === n ? note('caveat', 'k = n: no redundancy at all. d = 1 meets the bound trivially — the code is MDS and corrects nothing. “MDS” compares a code with its own length and dimension; it is not a promise of strength.') : '',
       h('p', { class: 'help' }, toneChip(e.mds ? 'optimal' : 'ok', e.mds ? 'meets Singleton' : 'below Singleton', 'mds'), ' Every number here is counted by encoding all ', String(e.codewords), ' messages.'),
-      rawData('md-raw', 'The enumeration as data', { code: c.name, q: c.q, n, k, G: c.G, codewords: e.codewords, distribution: Object.fromEntries(e.distribution), minDistance: e.minDistance, singleton: e.singleton, mds: e.mds }),
+      rawData('md-raw', 'The enumeration as data', { code: c.name, q: c.q, n, k, G: c.G, codewords: e.codewords, distribution: Object.fromEntries(e.distribution), minDistance: e.minDistance, singleton: e.singleton, mds: e.mds, rate: `${k}/${n}`, budget, maxErrors }),
     );
     out.querySelector('.verdict')?.setAttribute('data-verdict', e.mds ? 'mds' : 'below');
   }

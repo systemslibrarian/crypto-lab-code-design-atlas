@@ -22,7 +22,7 @@ export function rsCode(p: bigint, xs: readonly bigint[], k: number): RsCode {
   const F = new Fp(p);
   if (xs.length > Number(p) && p < 1_000_000n) throw new RangeError(`n = ${xs.length} exceeds p = ${p}: a Reed–Solomon code needs n distinct points of F_p`);
   if (new Set(xs.map((x) => F.mod(x))).size !== xs.length) throw new RangeError('evaluation points must be distinct in F_p');
-  if (k < 1 || k > xs.length) throw new RangeError(`k must be between 1 and n = ${xs.length}`);
+  if (!Number.isInteger(k) || k < 1 || k > xs.length) throw new RangeError(`k must be an integer between 1 and n = ${xs.length}`);
   return { F, xs: xs.map((x) => F.mod(x)), k };
 }
 
@@ -43,8 +43,27 @@ export interface RsDecode {
   readonly reason?: string;
 }
 
+/**
+ * A received word must have exactly one entry per evaluation point: a field
+ * element 0 ≤ y < p, or null for an erasure. A shorter word is NOT read as
+ * trailing erasures — that would silently decode a shortened code with a
+ * smaller radius — and a longer one has symbols with no evaluation point.
+ * Both are refused, as is any entry that is neither a field element nor null.
+ */
+export function checkReceived(c: RsCode, received: readonly (bigint | null)[]): void {
+  if (!Array.isArray(received) || received.length !== c.xs.length) {
+    throw new RangeError(`the received word has ${Array.isArray(received) ? received.length : 'no'} symbols; this code has n = ${c.xs.length}. Mark a lost symbol as an erasure (null) rather than dropping it`);
+  }
+  received.forEach((y, i) => {
+    if (y === null) return;
+    if (typeof y !== 'bigint') throw new TypeError(`symbol ${i + 1} is neither a field element nor an erasure (null)`);
+    if (y < 0n || y >= c.F.p) throw new RangeError(`symbol ${i + 1} is ${y}, outside F_p = {0, …, ${c.F.p - 1n}}`);
+  });
+}
+
 /** Decode a received word; null marks an erasure. */
 export function rsDecode(c: RsCode, received: readonly (bigint | null)[]): RsDecode {
+  checkReceived(c, received);
   const { F, k } = c;
   const erasures = received.flatMap((y, i) => (y === null ? [i] : []));
   const idx = received.flatMap((y, i) => (y === null ? [] : [i]));
@@ -81,6 +100,7 @@ export function rsDecode(c: RsCode, received: readonly (bigint | null)[]): RsDec
  * catch a miscorrection beyond the radius, where the wrong f is itself a valid codeword.
  */
 export function finishDecode(c: RsCode, received: readonly (bigint | null)[], Q: Poly, E: Poly, e: number): RsDecode {
+  checkReceived(c, received);
   const { F, k } = c;
   const erasures = received.flatMap((y, i) => (y === null ? [i] : []));
   const idx = received.flatMap((y, i) => (y === null ? [] : [i]));

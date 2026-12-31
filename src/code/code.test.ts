@@ -85,9 +85,51 @@ describe('Reed–Solomon and Berlekamp–Welch', () => {
   it('refuses n > p, repeated points and k outside 1…n; k = n is a code with no correcting power', () => {
     expect(() => rsCode(7n, [1n, 2n, 3n, 4n, 5n, 6n, 7n, 8n], 2)).toThrow('exceeds p = 7');
     expect(() => rsCode(11n, [1n, 12n], 1)).toThrow('distinct');
-    expect(() => rsCode(11n, [1n, 2n], 3)).toThrow('k must be between 1 and n');
+    expect(() => rsCode(11n, [1n, 2n], 3)).toThrow('k must be an integer between 1 and n');
     const full = rsCode(11n, [1n, 2n, 3n], 3);
     expect(rsDecode(full, [1n, 2n, 3n])).toMatchObject({ status: 'decoded', radius: 0 });
+  });
+});
+
+describe('review C1 (2026-12-31): the received word must fit the code — each refusal is a named test', () => {
+  // F₁₁, points 1…10, k = 4, f = 3 + x + 4x² + x³. Expected values by hand: n = 10; with one explicit
+  // erasure n′ = 9 and the radius is ⌊(9 − 4)/2⌋ = 2; with none it is ⌊(10 − 4)/2⌋ = 3.
+  const code = rsCode(11n, [1n, 2n, 3n, 4n, 5n, 6n, 7n, 8n, 9n, 10n], 4);
+  const f = [3n, 1n, 4n, 1n];
+  const word = rsEncode(code, f);
+
+  it('refuses a word one symbol short (n − 1) instead of decoding it as a shorter code with a smaller radius', () => {
+    expect(() => rsDecode(code, word.slice(0, 9))).toThrow(RangeError);
+    expect(() => rsDecode(code, word.slice(0, 9))).toThrow('the received word has 9 symbols; this code has n = 10');
+    expect(() => rsDecode(code, [])).toThrow('the received word has 0 symbols; this code has n = 10');
+  });
+
+  it('refuses a word one symbol long (n + 1): the extra symbol has no evaluation point', () => {
+    expect(() => rsDecode(code, [...word, 5n])).toThrow('the received word has 11 symbols; this code has n = 10');
+  });
+
+  it('an explicit null is the way to say a symbol is lost: it is counted as an erasure and shrinks the radius', () => {
+    expect(rsDecode(code, word)).toMatchObject({ status: 'decoded', f, erasures: [], radius: 3 });
+    expect(rsDecode(code, [...word.slice(0, 9), null])).toMatchObject({ status: 'decoded', f, erasures: [9], radius: 2 });
+  });
+
+  it('refuses entries that are not field elements: a JavaScript number, undefined, p itself, −1', () => {
+    const at10 = (y: unknown): (bigint | null)[] => [...word.slice(0, 9), y as bigint];
+    expect(() => rsDecode(code, at10(3))).toThrow(TypeError);
+    expect(() => rsDecode(code, at10(3))).toThrow('symbol 10 is neither a field element nor an erasure (null)');
+    expect(() => rsDecode(code, at10(undefined))).toThrow('symbol 10 is neither a field element nor an erasure (null)');
+    expect(() => rsDecode(code, at10(11n))).toThrow('symbol 10 is 11, outside F_p = {0, …, 10}');
+    expect(() => rsDecode(code, at10(-1n))).toThrow('symbol 10 is -1, outside F_p = {0, …, 10}');
+  });
+
+  it('finishDecode applies the same refusal: a short word never reaches the re-encoding check', () => {
+    expect(() => finishDecode(code, word.slice(0, 9), [0n], [1n], 0)).toThrow('the received word has 9 symbols; this code has n = 10');
+  });
+
+  it('refuses a non-integer k: 2.5, NaN and Infinity are not dimensions', () => {
+    for (const k of [2.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(() => rsCode(11n, [1n, 2n, 3n, 4n, 5n, 6n, 7n, 8n, 9n, 10n], k)).toThrow('k must be an integer between 1 and n = 10');
+    }
   });
 });
 

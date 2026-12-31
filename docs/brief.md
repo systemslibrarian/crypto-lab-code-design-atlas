@@ -204,6 +204,7 @@ Brief author's computation:
 **C2. Deterministic miscorrection:** let f2 = f1 + (x − 6)(x − 7). Replace the shares at x = 1, 2, 3 with f2(1), f2(2), f2(3). The received word agrees with f2 on 5 positions and with f1 on 4, so the decoder returns f2, secret f2(0) = 1276, error positions {4, 5}; re-encoding f2 is consistent. The test asserts this and the page teaches the limit.
 **D. Mutations:** (1) syndrome uses G instead of H; (2) BW error-locator degree off by one; (3) distance computed over generator rows only; (4) re-encoding check removed within the radius (killed by C with a corrupted locator).
 **E. Fail-closed named tests:** each EDGE CASE; invariant 3.
+**E2. Added after the outside review of 2026-12-31 (docs/review-2026-12-31.md), expected values by hand:** over F₁₁ with points 1…10 and k = 4, a received word of 9 or 11 symbols is refused (not decoded as a shorter code); the same 9 symbols plus an explicit null decode with erasure {10} and radius ⌊(9 − 4)/2⌋ = 2; an entry that is a JavaScript number, undefined, 11 or −1 is refused; k = 2.5, NaN or ∞ is refused. Shamir fixture C has e = 2 changed shares, inside the guarantee 2·2 ≤ 7 − 3; fixture C2 has e = 3, beyond it (2·3 > 4). Hamming [7,4,3] corrects 2e + s ≤ d − 1 = 2, less than n − k = 3; MixColumns' [8,4,5] corrects 2e + s ≤ 4.
 
 ---
 

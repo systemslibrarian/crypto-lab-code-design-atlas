@@ -152,6 +152,56 @@ export const MUTATIONS = [
     replace: "h('pre', { class: 'listing', tabindex: '0', 'aria-label': summary,",
     owner: A11Y,
   },
+  // Review 2026-12-31 (docs/review-2026-12-31.md): C1 refusals, the C2 guarantee boundary, the C3 legend.
+  {
+    id: 'M18', what: "review C1: a received word one symbol short is decoded as a shorter code",
+    file: 'src/code/rs.ts',
+    anchor: "|| received.length !== c.xs.length) {",
+    replace: "|| received.length > c.xs.length) {",
+    owner: UNIT('refuses a word one symbol short (n − 1)'),
+  },
+  {
+    id: 'M19', what: "review C1: rsCode accepts a non-integer k",
+    file: 'src/code/rs.ts',
+    anchor: "if (!Number.isInteger(k) || k < 1 || k > xs.length)",
+    replace: "if (k < 1 || k > xs.length)",
+    owner: UNIT('refuses a non-integer k'),
+  },
+  {
+    id: 'M20', what: "review C1: a received symbol ≥ p is reduced silently instead of refused",
+    file: 'src/code/rs.ts',
+    anchor: "if (y < 0n || y >= c.F.p) throw",
+    replace: "if (y < 0n) throw",
+    owner: UNIT('refuses entries that are not field elements'),
+  },
+  {
+    id: 'M21', what: "review C2: the guarantee boundary 2e ≤ n − t is off by one",
+    file: 'src/ui/shamirPanel.ts',
+    anchor: "const guaranteed = 2 * cheaters.length <= SHAMIR.n - SHAMIR.t;",
+    replace: "const guaranteed = 2 * cheaters.length < SHAMIR.n - SHAMIR.t;",
+    owner: CLAIM('Shamir (review C2)'),
+  },
+  {
+    id: 'M22', what: "review C3: the correction budget is n − k for every code, not d − 1",
+    file: 'src/ui/distancePanel.ts',
+    anchor: "    const budget = e.minDistance - 1;",
+    replace: "    const budget = n - k;",
+    owner: CLAIM('minimum distance: every listed code enumerated here'),
+  },
+  {
+    id: 'M23', what: "review C3: the legend gives Hamming the Singleton bound as its distance",
+    file: 'src/ui/linksPanel.ts',
+    anchor: "n: 7, k: 4, d: ham.minDistance,",
+    replace: "n: 7, k: 4, d: ham.singleton,",
+    owner: CLAIM('curriculum legend (review C3)'),
+  },
+  {
+    id: 'M24', what: "review C3: the legend tests the wrong matrix's minors for MixColumns' distance",
+    file: 'src/ui/linksPanel.ts',
+    anchor: "const mixMds = minors(MIXCOLUMNS).every((m) => m.det !== 0);",
+    replace: "const mixMds = minors(WEAK).every((m) => m.det !== 0);",
+    owner: CLAIM('curriculum legend (review C3)'),
+  },
 ];
 
 

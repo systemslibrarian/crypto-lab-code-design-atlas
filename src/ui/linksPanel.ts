@@ -1,6 +1,50 @@
 import { lowWeightSearch, minors, MIXCOLUMNS } from '../code/gf256';
 import { bruteForce, decrypt, encrypt, keygen, type Keys } from '../code/mceliece';
+import { enumerate } from '../code/linear';
+import { CODES, SHAMIR } from '../code/scenarios';
 import { control, h, note, panelIntro, rawData, select, selectWrap, threatModel, verdict } from './dom';
+
+const labUrl = (id: string): string => `https://systemslibrarian.github.io/crypto-lab-${id}/`;
+
+export interface LegendRow {
+  readonly id: string;
+  readonly code: string;
+  readonly n: number | string;
+  readonly k: number | string;
+  readonly d: number | string;
+  /** Where d comes from: counted, a theorem, or a test on this page. */
+  readonly how: string;
+  readonly rate: string;
+  readonly corrects: string;
+  readonly labs: readonly (readonly [string, string])[];
+  readonly caution: string;
+}
+
+/**
+ * The curriculum legend: the codes on this page, their rate and distance, what
+ * 2e + s ≤ d − 1 lets them correct, and the labs where each reappears. d is
+ * computed where the page can compute it: enumerated for Hamming, from the
+ * 69 minors for MixColumns, and n − k + 1 for Reed–Solomon (MDS, checked by
+ * enumeration on the small Reed–Solomon codes in Exhibit 03).
+ */
+export function legendRows(): LegendRow[] {
+  const ham = enumerate(CODES[0]);
+  const mixMds = minors(MIXCOLUMNS).every((m) => m.det !== 0);
+  const plural = (x: number, w: string): string => `${x} ${w}${x === 1 ? '' : 's'}`;
+  const power = (d: number): string => `${plural(Math.floor((d - 1) / 2), 'error')} or ${plural(d - 1, 'erasure')} (2e + s ≤ ${d - 1})`;
+  const shamirD = SHAMIR.n - SHAMIR.t + 1;
+  const mixD = mixMds ? 8 - 4 + 1 : 'below 5';
+  return [
+    { id: 'hamming', code: 'Hamming over F₂ (Exhibit 02)', n: 7, k: 4, d: ham.minDistance, how: 'enumerated', rate: '4/7', corrects: power(ham.minDistance), labs: [['mceliece-gate', 'McEliece Gate'], ['hqc-vault', 'HQC Vault']],
+      caution: 'The toy McEliece above hides this code and falls to 16 guesses. Nothing about its security carries over to real McEliece, which hides a binary Goppa code thousands of bits long; HQC uses a public Reed–Muller and Reed–Solomon code to remove noise, not to hide anything.' },
+    { id: 'shamir', code: 'Reed–Solomon over F_p, p = 2^61 − 1 (Exhibit 05)', n: SHAMIR.n, k: SHAMIR.t, d: shamirD, how: 'n − k + 1: Reed–Solomon is MDS', rate: `${SHAMIR.t}/${SHAMIR.n}`, corrects: power(shamirD), labs: [['shamir-gate', 'Shamir Gate'], ['vss-gate', 'VSS Gate']],
+      caution: 'Correcting wrong shares is not authenticating them: past the radius the combiner decodes the wrong secret. Verifiable secret sharing checks each share against the dealer’s commitments instead.' },
+    { id: 'storage', code: 'Reed–Solomon at rate 1/2', n: '2k', k: 'k', d: 'k + 1', how: 'n − k + 1: Reed–Solomon is MDS', rate: '1/2', corrects: 'any k erasures: any half of the blocks rebuild the file', labs: [['storage-audit', 'Storage Audit']],
+      caution: 'There the code is used for erasures only: tags say which blocks are damaged, and the audit samples blocks to find out whether too many are.' },
+    { id: 'mixcolumns', code: '[I | MixColumns] over GF(2⁸) (above)', n: 8, k: 4, d: mixD, how: 'all 69 square submatrices invertible', rate: '4/8', corrects: typeof mixD === 'number' ? power(mixD) : 'not MDS', labs: [['aes-anatomy', 'AES Anatomy']],
+      caution: 'In AES the code is never decoded. Its distance is the branch number: one active byte in a column means at least four active bytes out, which bounds one round’s diffusion and nothing more.' },
+  ];
+}
 
 /** A circulant matrix that is not MDS: every row 01 01 01 01. */
 export const WEAK = [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]];
@@ -88,6 +132,24 @@ export function renderLinksPanel(root: HTMLElement): void {
     h('p', {}, 'A matrix M diffuses well when few active input bytes always produce many active output bytes. The best possible branch number for a 4×4 matrix is 5, and it is reached exactly when [I | M] generates an MDS code — equivalently, when every square submatrix of M is invertible. Daemen and Rijmen chose AES’s MixColumns that way.'),
     h('div', { class: 'action-row' }, mdsRun),
     mdsOut,
+    h('h3', {}, 'Rate, distance, correction — and where to go next'),
+    h('p', {}, 'Every code on this page is summed up by three numbers [n, k, d]. The rate k/n is how much of what is sent is message. The distance d decides what can be repaired: e wrong symbols and s erased ones together, whenever 2e + s ≤ d − 1. For Reed–Solomon and other MDS codes d − 1 = n − k, the budget the Reed–Solomon exhibit counts against.'),
+    (() => {
+      const rows = legendRows();
+      return h('div', { id: 'legend' },
+        h('div', { class: 'table-wrap', role: 'region', 'aria-label': 'Rate, distance and correction of the codes on this page', tabindex: '0' },
+          h('table', { class: 'compare-table', id: 'legend-table' },
+            h('caption', { class: 'sr-caption' }, 'Each code on this page: its parameters, rate, what it corrects, and the labs where it reappears'),
+            h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Code'), h('th', { scope: 'col' }, '[n, k, d]'), h('th', { scope: 'col' }, 'Rate'), h('th', { scope: 'col' }, 'Corrects'), h('th', { scope: 'col' }, 'Next'))),
+            h('tbody', {}, ...rows.map((r) => h('tr', { 'data-row': r.id, 'data-n': String(r.n), 'data-k': String(r.k), 'data-d': String(r.d) },
+              h('th', { scope: 'row' }, r.code),
+              h('td', {}, h('code', {}, `[${r.n}, ${r.k}, ${r.d}]`), h('br', {}), h('span', { class: 'help' }, `d: ${r.how}`)),
+              h('td', {}, r.rate),
+              h('td', {}, r.corrects),
+              h('td', {}, ...r.labs.flatMap(([id, title], i) => [i ? ', ' : '', h('a', { href: labUrl(id), 'data-lab': id }, title)]), h('br', {}), h('span', { class: 'help' }, r.caution))))))),
+        rawData('legend-raw', 'The legend as data', rows),
+      );
+    })(),
     h('h3', {}, 'Not built here'),
     note('info', 'Goppa codes, the family real McEliece uses, are an extension point: the toy above takes Hamming instead. Rank-metric codes (Gabidulin) measure distance by matrix rank — see the Rank Metric lab. Designs, graphs, list decoding and algebraic-geometry codes are out of scope for this lab.'),
     threatModel({

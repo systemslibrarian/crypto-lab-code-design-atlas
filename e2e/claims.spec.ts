@@ -83,7 +83,7 @@ test.describe('displayed claims', () => {
   test('minimum distance: every listed code enumerated here; the brief’s distributions and the Singleton verdicts agree', async ({ page }) => {
     await boot(page, 'dark');
     await openTab(page, /Minimum distance/);
-    type Data = { q: number; n: number; k: number; G: number[][]; codewords: number; distribution: Record<string, number>; minDistance: number; singleton: number; mds: boolean };
+    type Data = { q: number; n: number; k: number; G: number[][]; codewords: number; distribution: Record<string, number>; minDistance: number; singleton: number; mds: boolean; rate: string; budget: number; maxErrors: number };
     const count = await page.locator('#md-code option').count();
     expect(count).toBe(6);
     for (let i = 0; i < count; i++) {
@@ -99,6 +99,12 @@ test.describe('displayed claims', () => {
       expect(d.minDistance).toBe(dmin);
       expect(d.singleton).toBe(d.n - d.k + 1);
       await expect(page.locator(`#md-out .verdict[data-verdict="${dmin === d.n - d.k + 1 ? 'mds' : 'below'}"]`)).toBeVisible();
+      // Review C3: the rate/distance/correction legend, re-derived from this enumeration.
+      expect([d.rate, d.budget, d.maxErrors]).toEqual([`${d.k}/${d.n}`, dmin - 1, Math.floor((dmin - 1) / 2)]);
+      const power = page.locator('#md-out [data-field="power"]');
+      await expect(power).toContainText(`2e + s ≤ d − 1 = ${dmin - 1}`);
+      await expect(power).toContainText(dmin - 1 === d.n - d.k ? '(= n − k, since the code is MDS)' : `n − k = ${d.n - d.k} would promise more`);
+      await expect(page.locator('#md-out [data-field="rate"]')).toContainText(`${d.k}/${d.n}`);
       if (i === 0) expect(dist).toEqual({ 0: 1, 3: 7, 4: 7, 7: 1 }); // acceptance check A
       if (i === 3) expect([d.q, d.n, d.k, dmin]).toEqual([11, 10, 2, 9]); // acceptance check B
     }
@@ -181,6 +187,73 @@ test.describe('displayed claims', () => {
       expect(r.witness.filter(Boolean).length + out.filter(Boolean).length).toBe(r.branch);
     }
     expect(rows.map((r) => [r.matrix, r.minors, r.singular, r.branch])).toEqual([['mixcolumns', 69, 0, 5], ['weak', 69, 53, 2]]); // all-ones: every 2×2, 3×3 and the 4×4 minor vanish — 36 + 16 + 1
+  });
+
+  test('curriculum legend (review C3): rate, distance and correction re-derived; guided links to the labs where each code reappears', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Codes in cryptography/);
+    type Row = { id: string; n: number | string; k: number | string; d: number | string; rate: string; corrects: string; labs: [string, string][]; caution: string };
+    const rows = await raw<Row[]>(page, 'legend-raw');
+    expect(rows.map((r) => r.id)).toEqual(['hamming', 'shamir', 'storage', 'mixcolumns']);
+    // d, by routes independent of the page: Hamming by enumerating the brief's 16 codewords; Reed–Solomon
+    // [7, 3] by the Singleton bound it meets; [I | MixColumns] by every one of its 69 minors being nonzero.
+    const hamD = Math.min(...allMsgs(2, 4).map(enc2).map((c) => c.filter(Boolean).length).filter((w) => w > 0));
+    const MC = [[2, 3, 1, 1], [1, 2, 3, 1], [1, 1, 2, 3], [3, 1, 1, 2]];
+    let mcSingular = 0;
+    for (let k = 1; k <= 4; k++) for (const rs of subsets(4, k)) for (const cs of subsets(4, k)) if (gdet(rs.map((i) => cs.map((j) => MC[i][j]))) === 0) mcSingular++;
+    const expected: Record<string, [number, number, number]> = { hamming: [7, 4, hamD], shamir: [7, 3, 7 - 3 + 1], mixcolumns: [8, 4, mcSingular === 0 ? 8 - 4 + 1 : -1] };
+    for (const r of rows) {
+      const row = page.locator(`#legend-table tr[data-row="${r.id}"]`);
+      await expect(row).toBeVisible();
+      if (r.id === 'storage') {
+        expect([r.n, r.k, r.d, r.rate]).toEqual(['2k', 'k', 'k + 1', '1/2']);
+        expect(r.corrects).toContain('any k erasures');
+      } else {
+        const [n, k, dd] = expected[r.id];
+        expect([r.n, r.k, r.d]).toEqual([n, k, dd]);
+        expect(r.rate).toBe(`${k}/${n}`);
+        const e = Math.floor((dd - 1) / 2);
+        expect(r.corrects).toBe(`${e} error${e === 1 ? '' : 's'} or ${dd - 1} erasure${dd === 2 ? '' : 's'} (2e + s ≤ ${dd - 1})`);
+        await expect(row).toContainText(`[${n}, ${k}, ${dd}]`);
+      }
+      for (const [id, title] of r.labs) {
+        const a = row.locator(`a[data-lab="${id}"]`);
+        await expect(a).toHaveText(title);
+        await expect(a).toHaveAttribute('href', `https://systemslibrarian.github.io/crypto-lab-${id}/`);
+      }
+    }
+    expect(rows.flatMap((r) => r.labs.map(([id]) => id)).sort()).toEqual(['aes-anatomy', 'hqc-vault', 'mceliece-gate', 'shamir-gate', 'storage-audit', 'vss-gate']);
+    await expect(page.locator('#legend-table tr[data-row="hamming"]')).toContainText('Nothing about its security carries over to real McEliece');
+  });
+
+  test('Shamir (review C2): the guarantee 2e ≤ n − t is computed per case; flagged shares are “inconsistent”, simulator truth kept apart', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Shamir as a code/);
+    const p = 2n ** 61n - 1n;
+    const f1 = [1234n, 5n, 7n];
+    type Case = { received: string[] };
+    const d = await raw<Record<string, Case>>(page, 'sh-raw');
+    for (const c of ['honest', 'two-bad', 'three-bad']) {
+      const changed = d[c].received.map(BigInt).filter((y, i) => y !== evalPoly(f1, BigInt(i + 1), p)).length;
+      const inside = 2 * changed <= 7 - 3;
+      const g = page.locator(`#sh-${c} [data-field="guarantee"]`);
+      await expect(g).toHaveAttribute('data-wrong', String(changed));
+      await expect(g).toHaveAttribute('data-guaranteed', String(inside));
+      await expect(g).toContainText(inside ? 'inside the guarantee' : 'beyond the guarantee');
+      // Inside the guarantee the verdict must be the dealer's secret; beyond it, anything is possible.
+      if (inside) await expect(page.locator(`#sh-${c} .verdict`)).not.toHaveAttribute('data-verdict', 'wrong-secret');
+    }
+    expect(await page.locator('#sh-two-bad [data-field="guarantee"]').getAttribute('data-wrong')).toBe('2');
+    expect(await page.locator('#sh-three-bad [data-field="guarantee"]').getAttribute('data-wrong')).toBe('3');
+    for (const c of ['two-bad', 'three-bad']) {
+      const headers = await page.locator(`#sh-${c} thead th`).allTextContents();
+      expect(headers).toEqual(['x', 'Share', 'Simulator knows', 'Decoder finds']);
+      await expect(page.locator(`#sh-${c} tbody tr[data-flagged="true"] td`).last()).toHaveText('⚑ inconsistent');
+      await expect(page.locator(`#sh-${c} .verdict`)).toContainText('as inconsistent with the decoded word');
+      await expect(page.locator(`#sh-${c} .verdict`)).not.toContainText(/blame|cheater/i);
+    }
+    await expect(page.locator('#sh-three-bad .verdict')).toContainText('the simulator knows those shareholders were honest');
+    await expect(page.locator('#panel-shamir').getByText('f₁ is a fixed, published example')).toBeVisible();
   });
 
   test('the negative claim: inside the radius two bad shares are found; three coordinated shares decode, every check green, to the wrong secret', async ({ page }) => {
